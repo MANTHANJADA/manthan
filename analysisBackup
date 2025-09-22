@@ -1,0 +1,699 @@
+// import { useEffect, useState } from 'react';
+// import { Dimensions, ScrollView, Text, View } from 'react-native';
+// import { LineChart } from 'react-native-chart-kit';
+
+// import { RootState } from '@/reduxtoolkit/store';
+// import { useSelector } from 'react-redux';
+
+
+// export default function Analysis() {
+
+//     const screenWidth = Dimensions.get('window').width;
+
+//     const [data, setData] = useState(null);
+
+//     const wsData = useSelector((state: RootState) => state.liveScore.rawMessage);
+
+//     useEffect(() => {
+
+//         if (wsData?.analysis) {
+
+//             if (Array.isArray(wsData?.analysis)) return;
+//             // setData(wsData?.analysis);
+//             setData(prevVal => ({
+//                 ...prevVal,
+//                 ...wsData?.analysis,
+//                 manhattan: wsData?.manHattan
+//             }));
+//             console.log(wsData?.manhattan);
+//         }
+//     }, [wsData])
+
+//     // const [labels, setLabels] = useState();
+//     // const [teamAData, setTeamAData] = useState([]);
+//     // const [teamBData, setTeamBData] = useState([]);
+
+//     // const [barDataCombined, setBarDataCombined] = useState([]);
+//     // const [barColors, setBarColors] = useState([]);
+//     // const [barLabels, setBarLabels] = useState([]);
+
+//     // useEffect(() => {
+//     //     setLabels(data?.manHattan.map(item => item.over.toString()));
+//     //     setTeamAData(
+//     //         data?.manHattan.map(item =>
+//     //             item.teamA?.r !== undefined ? item.teamA.r : null
+//     //         )
+//     //     );
+//     //     setTeamBData(
+//     //         data?.manHattan.map(item =>
+//     //             item.teamB?.r !== undefined ? item.teamB.r : null
+//     //         )
+//     //     );
+
+//     //     for (let i = 0; i < teamAData.length; i++) {
+//     //         barDataCombined.push(teamAData[i]); // Team A
+//     //         barDataCombined.push(teamBData[i]); // Team B
+
+//     //         barColors.push(() => '#007AFF'); // Blue - Team A
+//     //         barColors.push(() => '#FF3B30'); // Red - Team B
+
+//     //         barLabels.push(`${i + 1}A`);
+//     //         barLabels.push(`${i + 1}B`);
+//     //     }
+
+//     // }, [data])
+
+//     // const labels = data?.manHattan.map(item => item.over.toString());
+
+//     // const teamAData = data?.manHattan.map(item =>
+//     //     item.teamA?.r !== undefined ? item.teamA.r : null
+//     // );
+
+//     // const teamBData = data?.manHattan.map(item =>
+//     //     item.teamB?.r !== undefined ? item.teamB.r : null
+//     // );
+
+
+
+
+
+//     const teamAData = [4, 6, 2, 10, 5, 8];
+//     const teamBData = [5, 3, 8, 6, 7, 10];
+
+//     // 🔁 Interleave data for grouped bar chart
+//     const barDataCombined = [];
+//     const barColors = [];
+//     const barLabels = [];
+
+
+//     for (let i = 0; i < teamAData.length; i++) {
+//         barDataCombined.push(teamAData[i]); // Team A
+//         barDataCombined.push(teamBData[i]); // Team B
+
+//         barColors.push(() => '#007AFF'); // Blue - Team A
+//         barColors.push(() => '#FF3B30'); // Red - Team B
+
+//         barLabels.push(`${i + 1}A`);
+//         barLabels.push(`${i + 1}B`);
+//     }
+
+//     // 📊 Bar chart data
+//     const barData = {
+//         labels: barLabels,
+//         datasets: [
+//             {
+//                 data: barDataCombined,
+//                 colors: barColors,
+//             },
+//         ],
+//     };
+
+//     const lineData = {
+//         labels: ['1', '2', '3', '4', '5', '6'],
+//         // labels,
+//         datasets: [
+//             {
+//                 data: teamAData,
+//                 color: (opacity = 1) => `rgba(0, 122, 255, ${opacity})`, // Blue - Team A
+//                 strokeWidth: 2,
+//             },
+//             {
+//                 data: teamBData,
+//                 color: (opacity = 1) => `rgba(255, 59, 48, ${opacity})`, // Red - Team B
+//                 strokeWidth: 2,
+//             },
+//         ],
+//         legend: ['Team A', 'Team B'],
+//     };
+
+//     const chartConfig = {
+//         backgroundColor: '#FFFFFF',
+//         backgroundGradientFrom: '#FFFFFF',
+//         backgroundGradientTo: '#FFFFFF',
+//         decimalPlaces: 0,
+//         color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+//         labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+//         barPercentage: 0.5,
+//         propsForDots: {
+//             r: '4',
+//             strokeWidth: '2',
+//             stroke: '#FFFFFF',
+//         },
+//     };
+
+//     const wormData = generateWorm(data?.manhattan);
+//     // console.log(wormData);
+
+//     return (
+
+//         <View>
+
+//             <View
+//                 className='rounded-md py-4 items-center'
+//                 style={{ borderWidth: 1, borderColor: '#E0E0E0' }}
+//             >
+//                 <Text className='color-primary text-xl font-semibold'>
+//                     THE WORM
+//                 </Text>
+
+//                 <ScrollView className='w-full' style={{ flex: 1, backgroundColor: 'red' }}>
+//                     <ScrollView horizontal>
+//                         <LineChart
+//                             data={lineData}
+//                             width={screenWidth - 28}
+//                             // width={1000}
+//                             height={250}
+//                             chartConfig={chartConfig}
+//                             bezier
+//                             style={{
+
+//                             }}
+//                         />
+//                     </ScrollView>
+//                 </ScrollView>
+
+//             </View>
+
+//             <Text>
+//                 Analysis
+//             </Text>
+//             {/* <WormChart /> */}
+//         </View>
+//     )
+// }
+
+
+// function generateWorm(barData) {
+//     if (!barData) [];
+//     let newWorm = [{ over: 0, teamA: { w: 0, r: 0 }, teamB: { w: 0, r: 0 } }];
+//     if (barData?.length > 0) {
+//         newWorm.push(barData[0]);
+//     }
+
+//     for (let i = 0; i < barData?.length; i++) {
+
+//         if (i == 0) {
+//             continue;
+//         }
+//         newWorm.push({
+//             over: barData[i].over,
+//             teamA: barData[i]?.teamA
+//                 ? {
+//                     w: barData[i].teamA.w,
+//                     r: newWorm[i].teamA.r + barData[i].teamA.r,
+//                 }
+//                 : {},
+//             teamB: barData[i]?.teamB
+//                 ? {
+//                     w: barData[i].teamB.w,
+//                     r: newWorm[i].teamB.r + barData[i].teamB.r,
+//                 }
+//                 : {},
+//         });
+//     }
+//     return newWorm;
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+import { useEffect, useState } from 'react';
+import { Dimensions, ScrollView, Text, View } from 'react-native';
+import { LineChart } from 'react-native-chart-kit';
+
+import { RootState } from '@/reduxtoolkit/store';
+import { useSelector } from 'react-redux';
+
+
+export default function Analysis() {
+
+    const screenWidth = Dimensions.get('window').width;
+
+    const [data, setData] = useState(null);
+
+    const wsData = useSelector((state: RootState) => state.liveScore.rawMessage);
+
+    useEffect(() => {
+
+        if (wsData?.analysis) {
+
+            if (Array.isArray(wsData?.analysis)) return;
+            // setData(wsData?.analysis);
+            setData(prevVal => ({
+                ...prevVal,
+                ...wsData?.analysis,
+                manhattan: wsData?.manHattan
+            }));
+            console.log(wsData?.manhattan);
+        }
+    }, [wsData])
+
+    const [labels, setLabels] = useState(['1', '2', '3', '4', '5', '6']);
+    const [teamAData, setTeamAData] = useState([4, 6, 2, 10, 5, 8]);
+    const [teamBData, setTeamBData] = useState([5, 3, 8, 6, 7, 10]);
+
+    const [barDataCombined, setBarDataCombined] = useState([]);
+    const [barColors, setBarColors] = useState([]);
+    const [barLabels, setBarLabels] = useState([]);
+
+
+
+    // for (let i = 0; i < teamAData.length; i++) {
+    //     barDataCombined.push(teamAData[i]); // Team A
+    //     barDataCombined.push(teamBData[i]); // Team B
+
+    //     barColors.push(() => '#007AFF'); // Blue - Team A
+    //     barColors.push(() => '#FF3B30'); // Red - Team B
+
+    //     barLabels.push(`${i + 1}A`);
+    //     barLabels.push(`${i + 1}B`);
+    // }
+
+    useEffect(() => {
+
+        console.log(data)
+
+        if (Array.isArray(data?.manhattan)) {
+            setLabels(data.manhattan.map(item => item.over.toString()));
+            setTeamAData(
+                data.manhattan.map(item =>
+                    item.teamA?.r !== undefined ? item.teamA.r : null
+                )
+            );
+            
+            setTeamBData(
+                data.manhattan.map(item =>
+                    item.teamB?.r !== undefined ? item.teamB.r : null
+                )
+            );
+
+            // for (let i = 0; i < teamAData.length; i++) {
+            //     barDataCombined.push(teamAData[i]); // Team A
+            //     barDataCombined.push(teamBData[i]); // Team B
+
+            //     barColors.push(() => '#007AFF'); // Blue - Team A
+            //     barColors.push(() => '#FF3B30'); // Red - Team B
+
+            //     barLabels.push(`${i + 1}A`);
+            //     barLabels.push(`${i + 1}B`);
+            // }
+            
+        }
+
+
+    }, [data])
+
+    // const labels = data?.manHattan.map(item => item.over.toString());
+
+    // const teamAData = data?.manHattan.map(item =>
+    //     item.teamA?.r !== undefined ? item.teamA.r : null
+    // );
+
+    // const teamBData = data?.manHattan.map(item =>
+    //     item.teamB?.r !== undefined ? item.teamB.r : null
+    // );
+
+
+
+
+
+    // const teamAData = [4, 6, 2, 10, 5, 8];
+    // const teamBData = [5, 3, 8, 6, 7, 10];
+
+    // // 🔁 Interleave data for grouped bar chart
+    // const barDataCombined = [];
+    // const barColors = [];
+    // const barLabels = [];
+
+
+    // for (let i = 0; i < teamAData.length; i++) {
+    //     barDataCombined.push(teamAData[i]); // Team A
+    //     barDataCombined.push(teamBData[i]); // Team B
+
+    //     barColors.push(() => '#007AFF'); // Blue - Team A
+    //     barColors.push(() => '#FF3B30'); // Red - Team B
+
+    //     barLabels.push(`${i + 1}A`);
+    //     barLabels.push(`${i + 1}B`);
+    // }
+
+    // 📊 Bar chart data
+    const barData = {
+        labels: barLabels,
+        datasets: [
+            {
+                data: barDataCombined,
+                colors: barColors,
+            },
+        ],
+    };
+
+    // const lineData = {
+    // labels: ['1', '2', '3', '4', '5', '6'],
+    // // labels,
+    // datasets: [
+    //     {
+    //         data: teamAData,
+    //         color: (opacity = 1) => `rgba(0, 122, 255, ${opacity})`, // Blue - Team A
+    //         strokeWidth: 2,
+    //     },
+    //     {
+    //         data: teamBData,
+    //         color: (opacity = 1) => `rgba(255, 59, 48, ${opacity})`, // Red - Team B
+    //         strokeWidth: 2,
+    //     },
+    // ],
+    // legend: ['Team A', 'Team B'],
+    // };
+
+
+    const [lineData, setLineData] = useState({
+        // labels: ['1', '2', '3', '4', '5', '6'],
+        labels,
+        datasets: [
+            {
+                data: teamAData,
+                color: (opacity = 1) => `rgba(0, 122, 255, ${opacity})`, // Blue - Team A
+                strokeWidth: 2,
+            },
+            {
+                data: teamBData,
+                color: (opacity = 1) => `rgba(255, 59, 48, ${opacity})`, // Red - Team B
+                strokeWidth: 2,
+            },
+        ],
+        legend: ['Team A', 'Team B'],
+    });
+
+    useEffect(() => {
+
+        // if (teamAData) {
+        if (Array.isArray(teamAData)) {
+            // console.log(teamAData.length);
+
+            // for (let i = 0; i < teamAData.length; i++) {
+            //     barDataCombined.push(teamAData[i]); // Team A
+            //     barDataCombined.push(teamBData[i]); // Team B
+
+            //     barColors.push(() => '#007AFF'); // Blue - Team A
+            //     barColors.push(() => '#FF3B30'); // Red - Team B
+
+            //     barLabels.push(`${i + 1}A`);
+            //     barLabels.push(`${i + 1}B`);
+            // }
+            
+        }
+
+
+        setLineData({
+            // labels: ['1', '2', '3', '4', '5', '6'],
+            labels,
+            datasets: [
+                {
+                    data: teamAData,
+                    color: (opacity = 1) => `rgba(0, 122, 255, ${opacity})`, // Blue - Team A
+                    strokeWidth: 2,
+                },
+                {
+                    data: teamBData,
+                    color: (opacity = 1) => `rgba(255, 59, 48, ${opacity})`, // Red - Team B
+                    strokeWidth: 2,
+                },
+            ],
+            // legend: ['Team A', 'Team B'],
+            legend: [data?.teamA?.name, data?.teamB?.name],
+        })
+
+    }, [teamAData])
+
+
+    const chartConfig = {
+        backgroundColor: '#FFFFFF',
+        backgroundGradientFrom: '#FFFFFF',
+        backgroundGradientTo: '#FFFFFF',
+        decimalPlaces: 0,
+        color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+        labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+        barPercentage: 0.5,
+        propsForDots: {
+            r: '4',
+            strokeWidth: '2',
+            stroke: '#FFFFFF',
+        },
+    };
+
+
+    // for (let i = 0; i < teamAData.length; i++) {
+    //     barDataCombined.push(teamAData[i]); // Team A
+    //     barDataCombined.push(teamBData[i]); // Team B
+
+    //     barColors.push(() => '#007AFF'); // Blue - Team A
+    //     barColors.push(() => '#FF3B30'); // Red - Team B
+
+    //     barLabels.push(`${i + 1}A`);
+    //     barLabels.push(`${i + 1}B`);
+    // }
+
+    // const barData = {
+    //     labels: barLabels,
+    //     datasets: [
+    //         {
+    //             data: barDataCombined,
+    //             colors: barColors,
+    //         },
+    //     ],
+    // };
+
+    // const wormData = generateWorm(data?.manhattan);
+    // console.log(wormData);
+
+    return (
+
+        <View>
+
+            <View
+                className='rounded-md py-4 items-center'
+                style={{ borderWidth: 1, borderColor: '#E0E0E0' }}
+            >
+
+                <Text className='color-primary text-xl font-semibold'>
+                    THE WORM
+                </Text>
+
+                <ScrollView className='w-full' style={{ flex: 1, backgroundColor: 'red' }}>
+                    <ScrollView horizontal>
+                        <LineChart
+                            data={lineData}
+                            // width={screenWidth - 28}
+                            width={screenWidth - 28}
+                            // width={1000}
+                            height={250}
+                            chartConfig={chartConfig}
+                            bezier
+                            style={{
+
+                            }}
+                        />
+                    </ScrollView>
+                </ScrollView>
+
+            </View>
+
+            <View
+                className='rounded-md py-4 items-center'
+                style={{ borderWidth: 1, borderColor: '#E0E0E0' }}
+            >
+
+                <Text className='color-primary text-xl font-semibold'>
+                    THE WORM
+                </Text>
+
+                <ScrollView className='w-full' style={{ flex: 1, backgroundColor: 'red' }}>
+                    <ScrollView horizontal>
+
+                        {/* <BarChart
+                            data={barData}
+                            width={screenWidth - 28}
+                            height={250}
+                            chartConfig={chartConfig}
+                            verticalLabelRotation={30}
+                            style={{
+                                marginVertical: 10,
+                                borderRadius: 16,
+                                marginHorizontal: 16,
+                                backgroundColor: '#FFFFFF',
+                            }}
+                            withInnerLines
+                            fromZero
+                            showBarTops
+                            segments={4}
+                            withCustomBarColorFromData={true}
+                            flatColor={true}
+                        /> */}
+
+                    </ScrollView>
+                </ScrollView>
+
+            </View>
+
+        </View>
+    )
+}
+
+
+// function generateWorm(barData) {
+//     if (!barData) [];
+//     let newWorm = [{ over: 0, teamA: { w: 0, r: 0 }, teamB: { w: 0, r: 0 } }];
+//     if (barData?.length > 0) {
+//         newWorm.push(barData[0]);
+//     }
+
+//     for (let i = 0; i < barData?.length; i++) {
+
+//         if (i == 0) {
+//             continue;
+//         }
+//         newWorm.push({
+//             over: barData[i].over,
+//             teamA: barData[i]?.teamA
+//                 ? {
+//                     w: barData[i].teamA.w,
+//                     r: newWorm[i].teamA.r + barData[i].teamA.r,
+//                 }
+//                 : {},
+//             teamB: barData[i]?.teamB
+//                 ? {
+//                     w: barData[i].teamB.w,
+//                     r: newWorm[i].teamB.r + barData[i].teamB.r,
+//                 }
+//                 : {},
+//         });
+//     }
+//     return newWorm;
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// import { RootState } from '@/reduxtoolkit/store';
+// import { useEffect, useState } from 'react';
+// import { Dimensions, ScrollView, Text, View } from 'react-native';
+// import { LineChart } from 'react-native-chart-kit';
+// import { useSelector } from 'react-redux';
+
+// export default function Analysis() {
+//     const screenWidth = Dimensions.get('window').width;
+//     const wsData = useSelector((state: RootState) => state.liveScore.rawMessage);
+
+//     const [labels, setLabels] = useState<string[]>([]);
+//     const [teamAData, setTeamAData] = useState<number[]>([]);
+//     const [teamBData, setTeamBData] = useState<number[]>([]);
+
+//     useEffect(() => {
+//         if (wsData?.manHattan && Array.isArray(wsData.manHattan)) {
+//             const updatedLabels: string[] = [];
+//             const teamA: number[] = [];
+//             const teamB: number[] = [];
+
+//             wsData.manHattan.forEach((item: any) => {
+//                 updatedLabels.push(item.over?.toString() ?? '');
+//                 teamA.push(item?.teamA?.r ?? 0);
+//                 teamB.push(item?.teamB?.r ?? 0);
+//             });
+
+//             setLabels(updatedLabels);
+//             setTeamAData(teamA);
+//             setTeamBData(teamB);
+//         }
+//     }, [wsData]);
+
+
+//     const lineData = {
+//         labels: labels,
+//         datasets: [
+//             {
+//                 data: teamAData,
+//                 color: (opacity = 1) => `rgba(0, 122, 255, ${opacity})`, // Blue
+//                 strokeWidth: 2,
+//             },
+//             {
+//                 data: teamBData,
+//                 color: (opacity = 1) => `rgba(255, 59, 48, ${opacity})`, // Red
+//                 strokeWidth: 2,
+//             },
+//         ],
+//         legend: ['Team A', 'Team B'],
+//     };
+
+
+//     const chartConfig = {
+//         backgroundColor: '#FFFFFF',
+//         backgroundGradientFrom: '#FFFFFF',
+//         backgroundGradientTo: '#FFFFFF',
+//         decimalPlaces: 0,
+//         color: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+//         labelColor: (opacity = 1) => `rgba(0, 0, 0, ${opacity})`,
+//         barPercentage: 0.5,
+//         propsForDots: {
+//             r: '4',
+//             strokeWidth: '2',
+//             stroke: '#FFFFFF',
+//         },
+//     };
+
+//     return (
+//         <View>
+//             <View
+//                 className='rounded-md py-4 items-center'
+//                 style={{ borderWidth: 1, borderColor: '#E0E0E0' }}
+//             >
+//                 <Text className='color-primary text-xl font-semibold'>
+//                     THE WORM
+//                 </Text>
+
+//                 <ScrollView horizontal>
+//                     <LineChart
+//                         data={lineData}
+//                         width={Math.max(screenWidth, labels.length * 60)}
+//                         height={250}
+//                         chartConfig={chartConfig}
+//                         bezier
+//                         style={{
+//                             marginVertical: 8,
+//                             borderRadius: 16,
+//                         }}
+//                     />
+//                 </ScrollView>
+//             </View>
+
+//             <Text>Analysis</Text>
+//         </View>
+//     );
+// }
